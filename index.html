@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Unit Conversion</title>
+  </head>
+  <body>
+    <h1>Unit Conversion!</h1>
+    <input type="number" id="value" placeholder="Enter number!" />
+    <select name="values" id="fromUnit">
+      <option value="#">--Select values--</option>
+      <option value="feet">Feet</option>
+      <option value="meters">Meters</option>
+    </select>
+    <strong>To</strong>
+    <select name="values" id="toUnit">
+      <option value="#">--Select values--</option>
+      <option value="feet">Feet</option>
+      <option value="meters">Meters</option>
+    </select>
+    <button onclick="convert()">Convert</button> <br /><br />
+    <p id="result"></p>
+    <script>
+      function convert() {
+        var inputValue = document.getElementById("value").value;
+        var fromUnit = document.getElementById("fromUnit").value;
+        var toUnit = document.getElementById("toUnit").value;
+        if (isNaN(inputValue)) {
+          alert("Please enter number!");
+        } else if (fromUnit === "#" && toUnit === "#") {
+          alert("Please select unt!");
+        } else if (fromUnit === toUnit) {
+          document.getElementById(
+            "result"
+          ).innerHTML = `Same unit selected. Result: ${inputValue}`;
+        }
+
+        var convertedValue;
+        if (fromUnit === "feet" && toUnit === "meters") {
+          convertedValue = inputValue * 0.3048;
+        } else if (fromUnit === "meters" && toUnit === "feet") {
+          convertedValue = inputValue / 0.3048;
+        }
+        document.getElementById("result").innerHTML = convertedValue.toFixed(2);
+      }
+    </script>
+  </body>
+</html>
